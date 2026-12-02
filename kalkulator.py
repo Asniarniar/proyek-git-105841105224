@@ -9,6 +9,16 @@ def kurang(a, b):
     return a - b
 
 
+def kali(a, b):
+    return a * b
+
+
+def bagi(a, b):
+    if b == 0:
+        return "Error: pembagian dengan nol"
+    return round(a / b, 2)
+
+
 def tampilkan_menu():
     print("=== KALKULATOR INTERAKTIF ===")
     print("1. Tambah dan kurang")
@@ -23,6 +33,13 @@ def operasi_tambah_kurang():
     print(f"{a} - {b} = {kurang(a, b)}")
 
 
+def operasi_kali_bagi():
+    a = float(input("Angka pertama: "))
+    b = float(input("Angka kedua: "))
+    print(f"{a} x {b} = {kali(a, b)}")
+    print(f"{a} : {b} = {bagi(a, b)}")
+
+
 def main():
     while True:
         tampilkan_menu()
@@ -33,7 +50,7 @@ def main():
         elif pilihan == "1":
             operasi_tambah_kurang()
         elif pilihan == "2":
-            print("Fitur belum tersedia.")
+            operasi_kali_bagi()
         else:
             print("Pilihan tidak dikenal.")
 

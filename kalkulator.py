@@ -19,6 +19,14 @@ def bagi(a, b):
     return round(a / b, 2)
 
 
+def baca_angka(pesan):
+    while True:
+        try:
+            return float(input(pesan))
+        except ValueError:
+            print("Input harus berupa angka, coba lagi.")
+
+
 def tampilkan_menu():
     print("=== KALKULATOR INTERAKTIF ===")
     print("1. Tambah dan kurang")
@@ -27,15 +35,15 @@ def tampilkan_menu():
 
 
 def operasi_tambah_kurang():
-    a = float(input("Angka pertama: "))
-    b = float(input("Angka kedua: "))
+    a = baca_angka("Angka pertama: ")
+    b = baca_angka("Angka kedua: ")
     print(f"{a} + {b} = {tambah(a, b)}")
     print(f"{a} - {b} = {kurang(a, b)}")
 
 
 def operasi_kali_bagi():
-    a = float(input("Angka pertama: "))
-    b = float(input("Angka kedua: "))
+    a = baca_angka("Angka pertama: ")
+    b = baca_angka("Angka kedua: ")
     print(f"{a} x {b} = {kali(a, b)}")
     print(f"{a} : {b} = {bagi(a, b)}")
 
